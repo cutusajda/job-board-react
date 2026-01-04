@@ -2,31 +2,31 @@ import React from 'react'
 import './Card.css'
 import { Bookmark } from 'lucide-react'
 
-const Card = () => {
+const Card = (props) => {
   return (
     <div className="parent">
       <div className="child">
         <div>
           <div className="top">
-          <img src="https://upload.wikimedia.org/wikipedia/commons/d/de/Amazon_icon.png?20171005153412" alt="" />
+          <img src={props.logo} alt="" />
           <button>Save <Bookmark size={10} /></button>
 
         </div>
         <div className="center">
-          <h3>Amazon <span>5 days ago</span></h3>
-          <h2>Sajda UI/UX Designer</h2>
+          <h3>{props.company} <span>{props.post}</span></h3>
+          <h2>{props.name}</h2>
         <div className="tag">
-          <h4>Part Time</h4>
-          <h4>Senior Developer</h4>
+          <h4>{props.tag1}</h4>
+          <h4>{props.tag2}</h4>
         </div>
         </div>
         </div>
         <div className="bottom">
           <div >
             <h3>
-              $120/hr
+              ${props.pay}/hour
             </h3>
-            <p>Kolkata, India</p>
+            <p>{props.location}</p>
           </div>
           <button>Apply Now</button>
         </div>
